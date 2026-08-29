@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسابقة eFootball الكبرى</title>
+    <style>
+        :root {
+            --primary-blue: #0b1a30;
+            --accent-yellow: #e4b301;
+            --text-white: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #152d52 0%, var(--primary-blue) 100%);
+            color: var(--text-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .bg-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(228, 179, 1, 0.1) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid var(--accent-yellow);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            max-width: 450px;
+            width: 90%;
+            z-index: 2;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--accent-yellow);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(228, 179, 1, 0.4);
+        }
+
+        .logo span {
+            color: var(--text-white);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #a0aec0;
+            margin-bottom: 30px;
+        }
+
+        .prize-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px dashed rgba(228, 179, 1, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+        }
+
+        .prize-title {
+            font-size: 0.9rem;
+            color: #cbd5e0;
+            margin-bottom: 5px;
+        }
+
+        .prize-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-yellow);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent-yellow) 0%, #b89000 100%);
+            color: #000;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(228, 179, 1, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(228, 179, 1, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .alert-box {
+            display: none;
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(254, 215, 215, 0.1);
+            border: 1px solid #feb2b2;
+            color: #fc8181;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+
+        .loading-screen, .success-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            color: #111827;
+            z-index: 10;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .loading-screen.active, .success-screen.active {
+            display: flex;
+        }
+
+        .loader {
+            width: 55px;
+            height: 55px;
+            border: 6px solid #e5e7eb;
+            border-top-color: #e4b301;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        .loading-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #22c55e;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .success-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .success-screen .btn {
+            width: min(90%, 320px);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <div class="logo">eFootball <span>Mobile</span></div>
+        <div class="subtitle">بطولة بيس موبايل السنوية الكبرى</div>
+
+        <div class="prize-box">
+            <div class="prize-title">جائزة المركز الأول</div>
+            <div class="prize-amount">100 COINS</div>
+        </div>
+
+        <button class="btn" id="actionBtn">كمل بدون تسجيل بربط الحساب تلقائي</button>
+
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loader"></div>
+            <div class="loading-text">جارٍ ربط الحساب...</div>
+        </div>
+
+        <div class="success-screen" id="successScreen">
+            <div class="success-icon">✓</div>
+            <div class="success-title">تم ربط الحساب بنجاح</div>
+            <button class="btn" id="enterBtn">ادخل المسابقة</button>
+        </div>
+    </div>
+
+    <script>
+        const actionBtn = document.getElementById('actionBtn');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const successScreen = document.getElementById('successScreen');
+        const enterBtn = document.getElementById('enterBtn');
+
+        actionBtn.addEventListener('click', function() {
+            loadingScreen.classList.add('active');
+
+            setTimeout(function() {
+                loadingScreen.classList.remove('active');
+                successScreen.classList.add('active');
+            }, 2500);
+        });
+
+        enterBtn.addEventListener('click', function() {
+            document.body.innerHTML = '<div style="min-height:100vh;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-family:Segoe UI,Tahoma,sans-serif;font-size:3rem;font-weight:900;">انت حمار</div>';
+        });
+    </script>
+
+</body>
+</html>
